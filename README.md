@@ -4,6 +4,7 @@ A responsive personal profile card built with OpenAI Codex for the AveFold Softw
 
 - **Live page:** https://dohoudaniel.github.io/avefold-assessment/
 - **Codex chat (prompts and replies):** https://chatgpt.com/s/cx_6b2696668db481919791592b9d76f32a
+- **Prompts used:** [PROMPTS.md](PROMPTS.md)
 
 ## What it includes
 
@@ -16,7 +17,7 @@ A responsive personal profile card built with OpenAI Codex for the AveFold Softw
 
 ## How it was built
 
-All code was generated and revised in OpenAI Codex, in a single `index.html` file with no frameworks or libraries. I wrote the requirements, tested each version in the browser and asked Codex to fix the issues I found.
+All code was generated and revised in OpenAI Codex, in a single `index.html` file with no frameworks or libraries. Each change was specified in a prompt, tested in the browser, and fixed through Codex.
 
 ## How I tested it
 

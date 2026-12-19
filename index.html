@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daniel Favour Dohou, Backend Software Engineer in Lagos, Nigeria. Explore his work with Django, PostgreSQL and Docker.">
+  <meta name="theme-color" id="theme-color" content="#f5f3ee">
+  <title>Daniel Favour Dohou | Profile</title>
+  <script>
+    // Resolve the theme before the stylesheet is painted.
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch { /* Storage may be blocked. */ }
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'dark' || saved === 'light' ? saved : dark ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-color').content = theme === 'dark' ? '#111412' : '#f5f3ee';
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f3ee;
+      --surface: #ffffff;
+      --text: #1c211f;
+      --muted: #515b56;
+      --line: #cdd3ce;
+      --accent: #0f766e;
+      --focus: #0f766e;
+      --selected: #eaf4f1;
+      --hover: #f1f3f0;
+      --radius: 6px;
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111412;
+      --surface: #1b1f1c;
+      --text: #edf0ec;
+      --muted: #b4beb6;
+      --line: #414a43;
+      --accent: #71d4c5;
+      --focus: #71d4c5;
+      --selected: #263b34;
+      --hover: #262d28;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    main { width: 100%; max-width: 880px; min-width: 0; }
+    .card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .identity, .contact, .detail-column { min-width: 0; }
+    .identity, .contact { grid-column: 1; padding-right: 24px; }
+    .identity { grid-row: 1; }
+    .contact { grid-row: 2; margin-top: 24px; }
+    .detail-column { grid-column: 2; grid-row: 1 / 3; padding-left: 24px; border-left: 1px solid var(--line); }
+    button, a { font: inherit; }
+    button {
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    button, a, .card, body {
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    button:hover:not(:disabled) { background: var(--hover); }
+    button:active:not(:disabled) { border-color: var(--muted); }
+    button:disabled { cursor: default; }
+    a { color: var(--text); text-underline-offset: 3px; }
+    a:hover, a:active { color: var(--accent); text-decoration: underline; }
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      color: var(--muted);
+    }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .sun-icon, [data-theme="dark"] .moon-icon { display: none; }
+    [data-theme="dark"] .sun-icon { display: block; }
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font: 600 1.5rem var(--mono);
+    }
+    h1 {
+      margin: 16px 0 4px;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+    }
+    .role { margin: 0; color: var(--accent); font-weight: 600; }
+    .location {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font: 0.8125rem/1.5 var(--mono);
+    }
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    section + section { margin-top: 24px; }
+    .section-label {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font: 600 0.75rem/1.4 var(--mono);
+      letter-spacing: 0.12em;
+    }
+    .bio { margin: 0; font-size: 1rem; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .skill-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .skill-list { display: grid; gap: 8px; }
+    .skill-button {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
+    }
+    .skill-button[aria-pressed="true"] {
+      background: var(--selected);
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .skill-detail {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
+    }
+    .skill-detail h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.35; }
+    .skill-detail p { margin: 0 0 12px; }
+    .skill-detail a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .contact-links a:hover, .contact-links a:active { text-decoration: underline; }
+    .contact-links a::after, .skill-detail a::after { content: "↗"; font-family: var(--mono); }
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      max-width: 100%;
+      font: 0.8125rem/1.5 var(--mono);
+      overflow-wrap: anywhere;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .contact-actions button {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .copy-status {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      overflow-wrap: anywhere;
+    }
+    .copy-status:empty { margin: 0; }
+    @media (max-width: 799px) {
+      .card { display: flex; flex-direction: column; padding: 16px; }
+      .detail-column { display: contents; }
+      .identity, .contact { padding-right: 0; }
+      .about, .skills, .contact {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .skill-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .skill-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .skill-button { height: 100%; padding: 8px 4px; font-size: 0.8125rem; }
+    }
+    @media (max-width: 350px) {
+      .skill-button { font-size: 0.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card" aria-labelledby="profile-name">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+        </svg>
+        <svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+        </svg>
+      </button>
+      <header class="identity">
+        <div class="monogram" aria-hidden="true">DD</div>
+        <h1 id="profile-name">Daniel Favour Dohou</h1>
+        <p class="role">Backend Software Engineer</p>
+        <p class="location" id="location">Lagos, Nigeria · UTC+1</p>
+        <p class="availability">Available for remote roles</p>
+      </header>
+      <div class="detail-column">
+        <section class="about" aria-labelledby="about-heading">
+          <h2 class="section-label" id="about-heading">ABOUT</h2>
+          <p class="bio">I build reliable backend systems and APIs for real products.</p>
+        </section>
+        <section class="skills" aria-labelledby="skills-heading">
+          <h2 class="section-label" id="skills-heading">SKILLS</h2>
+          <div class="skill-layout">
+            <!-- These buttons and the initial detail must match skillContent in the script. -->
+            <ul class="skill-list" id="skills">
+              <li><button class="skill-button" type="button" data-skill="Python &amp; Django" aria-pressed="true" aria-controls="skill-detail" disabled>Python &amp; Django</button></li>
+              <li><button class="skill-button" type="button" data-skill="PostgreSQL" aria-pressed="false" aria-controls="skill-detail" disabled>PostgreSQL</button></li>
+              <li><button class="skill-button" type="button" data-skill="Docker" aria-pressed="false" aria-controls="skill-detail" disabled>Docker</button></li>
+            </ul>
+            <div class="skill-detail" id="skill-detail" aria-live="polite" aria-atomic="true">
+              <h3 id="project-name">Lune Hire</h3>
+              <p id="project-built">The Django backend for a hiring platform where candidates prove their skills through assessments, including Paystack and Flutterwave payments.</p>
+              <p id="project-result">Result: Fixed a billing bug where renewing users were debited but marked as failed, by building a payment webhook system.</p>
+              <a id="project-link" href="https://lunehire.com" target="_blank" rel="noopener noreferrer" aria-label="Visit lunehire.com (opens in a new tab)">Visit lunehire.com</a>
+            </div>
+          </div>
+          <noscript><p class="copy-status">Enable JavaScript to switch skills, copy the email or save the contact.</p></noscript>
+        </section>
+      </div>
+      <section class="contact" aria-labelledby="contact-heading">
+        <h2 class="section-label" id="contact-heading">CONTACT</h2>
+        <ul class="contact-links">
+          <li><a href="https://github.com/dohoudaniel" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/dohoudanielfavour" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
+          <li><a href="https://dohoudanielfavour.me" target="_blank" rel="noopener noreferrer" aria-label="Portfolio (opens in a new tab)">Portfolio</a></li>
+        </ul>
+        <a class="email-link" id="email" href="mailto:dohoudanielfavour@gmail.com">dohoudanielfavour@gmail.com</a>
+        <div class="contact-actions">
+          <button id="copy-email" type="button" aria-label="Copy email" disabled>Copy</button>
+          <button id="save-contact" type="button" disabled>Save contact</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </article>
+  </main>
+  <script>
+    // Save explicit choices and otherwise follow the system theme.
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeColor = document.getElementById('theme-color');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let hasChoice = false;
+    try {
+      const saved = localStorage.getItem('profile-theme');
+      hasChoice = saved === 'light' || saved === 'dark';
+    } catch { /* Storage may be blocked. */ }
+
+    function showTheme(theme) {
+      root.dataset.theme = theme;
+      themeColor.content = theme === 'dark' ? '#111412' : '#f5f3ee';
+      themeToggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+    }
+    showTheme(root.dataset.theme);
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      hasChoice = true;
+      showTheme(theme);
+      try { localStorage.setItem('profile-theme', theme); } catch { /* Keep this page working. */ }
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!hasChoice) showTheme(event.matches ? 'dark' : 'light');
+    });
+
+    // Keep the HTML skill buttons and initial detail in sync with this object.
+    // Validate both at startup so mismatches cannot silently change the content.
+    const skillContent = {
+      'Python & Django': {
+        project: 'Lune Hire',
+        built: 'The Django backend for a hiring platform where candidates prove their skills through assessments, including Paystack and Flutterwave payments.',
+        result: 'Fixed a billing bug where renewing users were debited but marked as failed, by building a payment webhook system.',
+        linkText: 'Visit lunehire.com',
+        url: 'https://lunehire.com'
+      },
+      'PostgreSQL': {
+        project: 'Smart ATS',
+        built: 'The PostgreSQL data models behind an AI career platform that reviews CVs and matches skills.',
+        result: 'Served 300+ users and 150+ CV reviews, and its skill taxonomy now powers Lune Hire through an API.',
+        linkText: 'Visit Smart ATS',
+        url: 'https://smart-ats.algorithmia-se.com'
+      },
+      'Docker': {
+        project: 'Lune Hire (local environment)',
+        built: 'A Docker Compose setup that runs Django, PostgreSQL, Redis and Celery as separate services from one image.',
+        result: 'The full stack starts with one command and behaves the same on every machine.',
+        linkText: 'See my GitHub',
+        url: 'https://github.com/dohoudaniel'
+      }
+    };
+    const buttons = [...document.querySelectorAll('.skill-button')];
+    const projectName = document.getElementById('project-name');
+    const projectBuilt = document.getElementById('project-built');
+    const projectResult = document.getElementById('project-result');
+    const projectLink = document.getElementById('project-link');
+
+    function skillsMatch() {
+      const names = Object.keys(skillContent);
+      const first = skillContent[names[0]];
+      return buttons.length === names.length &&
+        buttons.every((button, index) => button.dataset.skill === names[index] &&
+          button.textContent.trim() === names[index]) &&
+        projectName.textContent.trim() === first.project &&
+        projectBuilt.textContent.trim() === first.built &&
+        projectResult.textContent.trim() === 'Result: ' + first.result &&
+        projectLink.textContent.trim() === first.linkText &&
+        projectLink.getAttribute('href') === first.url;
+    }
+
+    function selectSkill(button) {
+      const content = skillContent[button.dataset.skill];
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      projectName.textContent = content.project;
+      projectBuilt.textContent = content.built;
+      projectResult.textContent = 'Result: ' + content.result;
+      projectLink.textContent = content.linkText;
+      projectLink.href = content.url;
+      projectLink.setAttribute('aria-label', content.linkText + ' (opens in a new tab)');
+    }
+    if (skillsMatch()) {
+      buttons.forEach(button => {
+        button.disabled = false;
+        button.addEventListener('click', () => selectSkill(button));
+      });
+    } else {
+      const warning = document.createElement('p');
+      warning.className = 'copy-status';
+      warning.setAttribute('role', 'status');
+      warning.textContent = 'Skill details could not be loaded.';
+      document.getElementById('skills').after(warning);
+    }
+
+    // Show Lagos time when the browser supports the requested time zone.
+    const locationLine = document.getElementById('location');
+    function startLocalTime() {
+      try {
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        });
+        const time = document.createElement('time');
+        function update() {
+          try {
+            const parts = formatter.formatToParts(new Date());
+            const hour = parts.find(part => part.type === 'hour').value;
+            const minute = parts.find(part => part.type === 'minute').value;
+            time.dateTime = hour + ':' + minute;
+            time.textContent = time.dateTime;
+            locationLine.replaceChildren('Lagos, Nigeria · ', time, ' local time');
+            // Align updates with the start of each minute.
+            setTimeout(update, 60000 - Date.now() % 60000);
+          } catch {
+            locationLine.textContent = 'Lagos, Nigeria · UTC+1';
+          }
+        }
+        update();
+      } catch {
+        locationLine.textContent = 'Lagos, Nigeria · UTC+1';
+      }
+    }
+    startLocalTime();
+
+    // Share the status region and reset success feedback after two seconds.
+    const email = document.getElementById('email');
+    const copyButton = document.getElementById('copy-email');
+    const saveButton = document.getElementById('save-contact');
+    const status = document.getElementById('copy-status');
+    let statusTimer;
+    function showStatus(message, resetCopy = false) {
+      clearTimeout(statusTimer);
+      copyButton.textContent = resetCopy ? 'Copied' : 'Copy';
+      status.textContent = message;
+      statusTimer = setTimeout(() => {
+        status.textContent = '';
+        copyButton.textContent = 'Copy';
+      }, 2000);
+    }
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(email.textContent.trim());
+        showStatus('Email copied!', true);
+      } catch {
+        clearTimeout(statusTimer);
+        copyButton.textContent = 'Copy';
+        status.textContent = 'Copy failed. Select the email above.';
+      }
+    });
+
+    // Generate a vCard with CRLF line endings and release the temporary URL.
+    saveButton.addEventListener('click', () => {
+      let url;
+      try {
+        const vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:Daniel Favour Dohou',
+          'N:Dohou;Daniel Favour;;;',
+          'TITLE:Backend Software Engineer',
+          'EMAIL:dohoudanielfavour@gmail.com',
+          'URL:https://dohoudanielfavour.me',
+          'END:VCARD',
+          ''
+        ].join('\r\n');
+        const file = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        url = URL.createObjectURL(file);
+        const download = document.createElement('a');
+        download.href = url;
+        download.download = 'daniel-favour-dohou.vcf';
+        document.body.append(download);
+        download.click();
+        download.remove();
+        showStatus('Contact saved');
+      } catch {
+        clearTimeout(statusTimer);
+        copyButton.textContent = 'Copy';
+        status.textContent = 'Contact could not be saved.';
+      } finally {
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    });
+    copyButton.disabled = false;
+    saveButton.disabled = false;
+  </script>
+</body>
+</html>
